@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSITS - Computer Science and Information Technology Society</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* Custom CSS for the Dark Theme and Glow Effect */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Very Dark Background */
+            color: #e5e7eb; /* Light Gray Text */
+        }
+
+        .glow-on-hover {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            cursor: pointer; /* Indicate clickability */
+        }
+
+        .glow-on-hover:hover {
+            transform: translateY(-2px);
+            /* Lift slightly on hover */
+            box-shadow: 
+                0 0 10px rgba(59, 130, 246, 0.5), /* Subtle inner glow (Blue-500) */
+                0 0 20px rgba(59, 130, 246, 0.3), /* Outer blue glow */
+                0 5px 15px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+        }
+
+        /* Custom styles for the nav links */
+        .nav-link:hover {
+            color: #3b82f6; /* Blue-500 */
+            text-shadow: 0 0 5px rgba(59, 130, 246, 0.7);
+        }
+
+        /* Modal specific styles */
+        .modal-bg {
+            background-color: rgba(13, 17, 23, 0.9); /* Dark semi-transparent overlay */
+        }
+
+        /* Division Icon Styles for better visibility */
+        .division-card svg {
+            filter: drop-shadow(0 0 3px currentColor);
+        }
+
+        /* Member card in modal */
+        .member-card {
+            background-color: #21262d;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            transition: background-color 0.2s;
+        }
+
+        .member-card:hover {
+            background-color: #30363d;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="bg-[#161b22] shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-extrabold text-[#3b82f6]">CSITS</span>
+                    <span class="text-lg font-light text-gray-300 ml-2 hidden sm:inline"> | Tech Innovators</span>
+                </div>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#core" class="nav-link text-gray-400 hover:text-[#3b82f6] transition duration-300 p-2 rounded-lg">Core Team</a>
+                    <a href="#divisions" class="nav-link text-gray-400 hover:text-[#3b82f6] transition duration-300 p-2 rounded-lg">Divisions</a>
+                    <a href="#contact" class="nav-link text-gray-400 hover:text-[#3b82f6] transition duration-300 p-2 rounded-lg">Join Us</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-400 hover:text-[#3b82f6] focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#161b22] py-2">
+            <a href="#core" class="block px-4 py-2 text-gray-300 hover:bg-[#21262d] nav-link">Core Team</a>
+            <a href="#divisions" class="block px-4 py-2 text-gray-300 hover:bg-[#21262d] nav-link">Divisions</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-300 hover:bg-[#21262d] nav-link">Join Us</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center py-20 border-b border-gray-700 mb-12">
+            <h1 class="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight text-white">
+                CSITS: Powering the <span class="text-[#3b82f6] glow-on-hover inline-block px-2 py-1 rounded-xl">Digital Future</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-8">
+                The Computer Science and Information Technology Society drives innovation, security, and development through collaboration and specialized expertise.
+            </p>
+            <a href="#divisions" class="inline-block px-8 py-3 bg-[#3b82f6] text-white font-bold rounded-full glow-on-hover shadow-lg hover:bg-blue-600 transition duration-300">
+                Explore Our Divisions
+            </a>
+        </section>
+
+        <!-- Core Team Section -->
+        <section id="core" class="py-12">
+            <h2 class="text-4xl font-bold text-center mb-10 text-white">The Core Nine Leadership (Click a Member!)</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+                <!-- Member Placeholder: C1 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C1')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C1" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C1'"
+                        alt="Core Member 1">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 1</h3>
+                    <p class="text-sm text-gray-400">President</p>
+                </div>
+                <!-- Member Placeholder: C2 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C2')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C2" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C2'"
+                        alt="Core Member 2">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 2</h3>
+                    <p class="text-sm text-gray-400">Vice President</p>
+                </div>
+                <!-- Member Placeholder: C3 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C3')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C3" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C3'"
+                        alt="Core Member 3">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 3</h3>
+                    <p class="text-sm text-gray-400">Secretary</p>
+                </div>
+                <!-- Member Placeholder: C4 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C4')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C4" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C4'"
+                        alt="Core Member 4">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 4</h3>
+                    <p class="text-sm text-gray-400">Treasurer</p>
+                </div>
+                <!-- Member Placeholder: C5 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C5')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C5" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C5'"
+                        alt="Core Member 5">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 5</h3>
+                    <p class="text-sm text-gray-400">Auditor</p>
+                </div>
+                <!-- Member Placeholder: C6 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C6')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C6" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C6'"
+                        alt="Core Member 6">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 6</h3>
+                    <p class="text-sm text-gray-400">P.R.O.</p>
+                </div>
+                <!-- Member Placeholder: C7 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C7')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C7" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C7'"
+                        alt="Core Member 7">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 7</h3>
+                    <p class="text-sm text-gray-400">Staff Member</p>
+                </div>
+                <!-- Member Placeholder: C8 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C8')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C8" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C8'"
+                        alt="Core Member 8">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 8</h3>
+                    <p class="text-sm text-gray-400">Staff Member</p>
+                </div>
+                <!-- Member Placeholder: C9 -->
+                <div class="bg-[#161b22] p-6 text-center rounded-xl glow-on-hover border border-gray-700/50" 
+                     onclick="showMemberModal('C9')">
+                    <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-[#3b82f6]" 
+                        src="https://placehold.co/80x80/161b22/e5e7eb?text=C9" 
+                        onerror="this.src='https://placehold.co/80x80/161b22/e5e7eb?text=C9'"
+                        alt="Core Member 9">
+                    <h3 class="text-xl font-semibold text-[#3b82f6]">Core Member 9</h3>
+                    <p class="text-sm text-gray-400">Staff Member</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Divisions Section -->
+        <section id="divisions" class="py-12 mt-12 border-t border-gray-700/50">
+            <h2 class="text-4xl font-bold text-center mb-10 text-white">Our Four Specialized Divisions (Click to see Members!)</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Division 1: Programming - ORANGE -->
+                <div id="programming" class="division-card bg-[#161b22] p-8 rounded-xl glow-on-hover border-t-4 border-orange-500 shadow-xl" 
+                    onclick="showGroupMembers('programming')">
+                    <svg class="w-10 h-10 text-orange-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-4a2 2 0 012-2h2a2 2 0 012 2v4M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9h-3M3 12a9 9 0 009 9m-9-9a9 9 0 019-9m-9 9h3M9 12a3 3 0 116 0 3 3 0 01-6 0z" />
+                        <rect x="3" y="4" width="18" height="15" rx="2" ry="2" stroke-width="1.5"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-orange-400">Programming</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Focuses on competitive programming, algorithm development, and software solution crafting.</p>
+                    <p class="text-lg font-semibold text-white total-members">~18 Members</p>
+                </div>
+
+                <!-- Division 2: NetSecurity - RED -->
+                <div id="netsecurity" class="division-card bg-[#161b22] p-8 rounded-xl glow-on-hover border-t-4 border-red-500 shadow-xl"
+                    onclick="showGroupMembers('netsecurity')">
+                    <svg class="w-10 h-10 text-red-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.603 3.397A10 10 0 1112 2.052 10 10 0 0118.603 9.397z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                        <path d="M10 11h4a2 2 0 00-2-2v4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-red-400">NetSecurity</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Specializes in ethical hacking, penetration testing, and protecting digital infrastructure.</p>
+                    <p class="text-lg font-semibold text-white total-members">~16 Members</p>
+                </div>
+
+                <!-- Division 3: Epandev (Enterprise Dev) - BLUE -->
+                <div id="epandev" class="division-card bg-[#161b22] p-8 rounded-xl glow-on-hover border-t-4 border-blue-500 shadow-xl"
+                    onclick="showGroupMembers('epandev')">
+                    <svg class="w-10 h-10 text-blue-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <rect x="3" y="15" width="18" height="4" rx="1" ry="1" stroke-width="2"/>
+                        <rect x="5" y="9" width="14" height="4" rx="1" ry="1" stroke-width="2"/>
+                        <rect x="7" y="3" width="10" height="4" rx="1" ry="1" stroke-width="2"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-blue-400">Epandev (Enterprise Dev)</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Dedicated to building, maintaining, and deploying large-scale enterprise applications.</p>
+                    <p class="text-lg font-semibold text-white total-members">~20 Members</p>
+                </div>
+
+                <!-- Division 4: Multimedia - PURPLE -->
+                <div id="multimedia" class="division-card bg-[#161b22] p-8 rounded-xl glow-on-hover border-t-4 border-purple-500 shadow-xl"
+                    onclick="showGroupMembers('multimedia')">
+                    <svg class="w-10 h-10 text-purple-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.936a2 2 0 001.664-.89l.864-1.296A2 2 0 0110.456 4h3.088a2 2 0 011.664.89l.864 1.296a2 2 0 001.664.89H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <circle cx="12" cy="12" r="7" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.7"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2 text-purple-400">Multimedia</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Covers graphic design, video production, UI/UX, and all visual communication.</p>
+                    <p class="text-lg font-semibold text-white total-members">~15 Members</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Join Section -->
+        <section id="contact" class="py-12 mt-12 border-t border-gray-700/50">
+            <div class="bg-[#161b22] p-10 rounded-xl text-center glow-on-hover cursor-default">
+                <h3 class="text-3xl font-bold mb-4 text-[#3b82f6]">Ready to Lead?</h3>
+                <p class="text-lg text-gray-300 mb-6 max-w-2xl mx-auto">
+                    We are constantly looking for passionate individuals to join our core team and specialized divisions. Click below to find out how you can contribute to CSITS.
+                </p>
+                <a href="#" class="inline-block px-8 py-3 bg-gray-700 text-white font-bold rounded-full glow-on-hover shadow-lg hover:bg-gray-600 transition duration-300">
+                    Apply Now
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#161b22] py-8 mt-12 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            &copy; 2025 CSITS. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Member List Modal -->
+    <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-bg" onclick="hideModal(event)">
+        <div id="modal-content-wrapper" class="bg-[#161b22] rounded-xl shadow-2xl w-full max-w-3xl m-4 md:m-8 max-h-[90vh] flex flex-col glow-on-hover" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                <h2 id="modal-title" class="text-2xl font-bold text-[#3b82f6]"></h2>
+                <button onclick="hideModal()" class="text-gray-400 hover:text-white transition">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body (Scrollable Member List/Detail) -->
+            <div id="member-list-container" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Member content will be injected here -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-gray-700 text-right">
+                <button onclick="hideModal()" class="px-5 py-2 bg-gray-700 text-white rounded-full hover:bg-gray-600 glow-on-hover transition duration-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Mobile Menu and Modal Functionality -->
+    <script>
+        // --- MOCK DATA FOR CORE AND DIVISIONS (Updated with images and socials) ---
+        
+        // Base URL for image placeholders
+        const IMG_BASE_URL = "https://placehold.co/80x80/2f363d/e5e7eb?text=";
+
+        const CORE_TEAM = [
+            { id: "C1", name: "Alex Dela Cruz", role: "President", imgUrl: IMG_BASE_URL + "A_DC", socials: { facebook: "#", linkedin: "#", github: "https://github.com/alexdc" } },
+            { id: "C2", name: "Bea Santiago", role: "Vice President", imgUrl: IMG_BASE_URL + "B_S", socials: { facebook: "#", linkedin: "#" } },
+            { id: "C3", name: "Carlos Morales", role: "Secretary", imgUrl: IMG_BASE_URL + "C_M", socials: { facebook: "#", github: "#" } },
+            { id: "C4", name: "Dina Ramos", role: "Treasurer", imgUrl: IMG_BASE_URL + "D_R", socials: { linkedin: "#" } },
+            { id: "C5", name: "Eric Gonzales", role: "Auditor", imgUrl: IMG_BASE_URL + "E_G", socials: { facebook: "#", linkedin: "#", github: "#" } },
+            { id: "C6", name: "Faye Lim", role: "P.R.O.", imgUrl: IMG_BASE_URL + "F_L", socials: { facebook: "#" } },
+            { id: "C7", name: "Gabriel Chua", role: "Staff Member", imgUrl: IMG_BASE_URL + "G_C", socials: {} },
+            { id: "C8", name: "Holly Tan", role: "Staff Member", imgUrl: IMG_BASE_URL + "H_T", socials: { linkedin: "#" } },
+            { id: "C9", name: "Ian Dela Vega", role: "Staff Member", imgUrl: IMG_BASE_URL + "I_DV", socials: { github: "#" } },
+        ];
+
+        const DIVISION_MEMBERS = {
+            programming: {
+                title: "Programming", colorKey: "orange", members: [
+                    { name: "Adrian Flores", role: "Lead Developer", imgUrl: IMG_BASE_URL + "A_F", socials: { github: "#", linkedin: "#" } }, 
+                    { name: "Benito Cruz", role: "Algorithm Specialist", imgUrl: IMG_BASE_URL + "B_C", socials: { github: "#" } },
+                    { name: "Cathy Santos", role: "Frontend Engineer", imgUrl: IMG_BASE_URL + "C_S", socials: { linkedin: "#" } }, 
+                    { name: "David Reyes", role: "Backend Engineer", imgUrl: IMG_BASE_URL + "D_R", socials: { github: "#", linkedin: "#", facebook: "#" } },
+                    { name: "Elena Garcia", role: "Data Scientist", imgUrl: IMG_BASE_URL + "E_G", socials: {} }, 
+                    { name: "Francis Lee", role: "Competitive Coder", imgUrl: IMG_BASE_URL + "F_L", socials: { github: "#" } },
+                    { name: "Grace Chan", role: "Software Tester", imgUrl: IMG_BASE_URL + "G_C", socials: {} }, 
+                    { name: "Henry Kim", role: "Mobile Dev", imgUrl: IMG_BASE_URL + "H_K", socials: { linkedin: "#" } },
+                    { name: "Iris Diaz", role: "Full Stack Intern", imgUrl: IMG_BASE_URL + "I_D", socials: { github: "#" } }, 
+                    { name: "Jake Mendoza", role: "Embedded Systems", imgUrl: IMG_BASE_URL + "J_M", socials: {} },
+                ]
+            },
+            netsecurity: {
+                title: "NetSecurity", colorKey: "red", members: [
+                    { name: "Sam Lopez", role: "Chief Security Officer", imgUrl: IMG_BASE_URL + "S_L", socials: { linkedin: "#", facebook: "#" } }, 
+                    { name: "Tina Ma", role: "Penetration Tester", imgUrl: IMG_BASE_URL + "T_M", socials: { github: "#" } },
+                    { name: "Uriel Perez", role: "Vulnerability Analyst", imgUrl: IMG_BASE_URL + "U_P", socials: { linkedin: "#" } }, 
+                    { name: "Victoria Ho", role: "Incident Responder", imgUrl: IMG_BASE_URL + "V_H", socials: { facebook: "#" } },
+                ]
+            },
+            epandev: {
+                title: "Epandev (Enterprise Dev)", colorKey: "blue", members: [
+                    { name: "Hannah Soriano", role: "Enterprise Architect", imgUrl: IMG_BASE_URL + "H_S", socials: { linkedin: "#" } }, 
+                    { name: "Ivan Dela Torre", role: "CRM Developer", imgUrl: IMG_BASE_URL + "I_DT", socials: { github: "#" } },
+                    { name: "Jasmine Reyes", role: "ERP Specialist", imgUrl: IMG_BASE_URL + "J_R", socials: { facebook: "#", linkedin: "#" } }, 
+                    { name: "Kyle Alcantara", role: "Business Analyst", imgUrl: IMG_BASE_URL + "K_A", socials: {} },
+                ]
+            },
+            multimedia: {
+                title: "Multimedia", colorKey: "purple", members: [
+                    { name: "Mikey Chen", role: "Creative Director", imgUrl: IMG_BASE_URL + "M_C", socials: { facebook: "#" } }, 
+                    { name: "Nikki Frias", role: "Graphic Designer", imgUrl: IMG_BASE_URL + "N_F", socials: { facebook: "#" } },
+                    { name: "Owen Santos", role: "Video Editor", imgUrl: IMG_BASE_URL + "O_S", socials: {} }, 
+                    { name: "Pamela Lim", role: "Motion Graphics", imgUrl: IMG_BASE_URL + "P_L", socials: { linkedin: "#" } },
+                ]
+            }
+        };
+
+        // --- COLOR MAPPING FOR DYNAMIC MODAL STYLES ---
+        const colorMap = {
+            blue: { border: 'border-blue-500', text: 'text-blue-400', tailwindColor: 'blue-500' },
+            orange: { border: 'border-orange-500', text: 'text-orange-400', tailwindColor: 'orange-500' },
+            red: { border: 'border-red-500', text: 'text-red-400', tailwindColor: 'red-500' },
+            purple: { border: 'border-purple-500', text: 'text-purple-400', tailwindColor: 'purple-500' },
+        };
+
+        // Generates the HTML for social links
+        function generateSocialLinks(socials, color) {
+            let linksHTML = '';
+            const colorClass = `text-${color}-400 hover:text-${color}-300 transition`;
+
+            if (socials.facebook) {
+                linksHTML += `<a href="${socials.facebook}" target="_blank" class="${colorClass}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>`;
+            }
+            if (socials.linkedin) {
+                linksHTML += `<a href="${socials.linkedin}" target="_blank" class="${colorClass}" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>`;
+            }
+            if (socials.github) {
+                linksHTML += `<a href="${socials.github}" target="_blank" class="${colorClass}" aria-label="GitHub"><i class="fab fa-github"></i></a>`;
+            }
+
+            return linksHTML ? `<div class="flex space-x-4 text-xl mt-3">${linksHTML}</div>` : 
+                               `<p class="text-xs text-gray-500 mt-3">No public socials listed.</p>`;
+        }
+
+        // --- HANDLER FOR CORE TEAM INDIVIDUAL MEMBER CLICK ---
+        function showMemberModal(memberId) {
+            const member = CORE_TEAM.find(m => m.id === memberId);
+            if (!member) return;
+
+            const colors = colorMap.blue; // Core team uses blue
+            const modalTitle = document.getElementById('modal-title');
+            const memberListContainer = document.getElementById('member-list-container');
+            const modal = document.getElementById('member-modal');
+
+            // 1. Set Title and Color
+            modalTitle.textContent = `${member.name}: ${member.role}`;
+            modalTitle.className = `text-2xl font-bold ${colors.text}`;
+
+            // 2. Generate Member Detail HTML (using the same card style for consistency)
+            const detailHTML = `
+                <div class="member-card p-6 border-l-4 ${colors.border} sm:col-span-2 flex flex-col items-center text-center">
+                    <img class="w-24 h-24 rounded-full mb-4 object-cover border-4 border-white/10" 
+                        src="${member.imgUrl}" 
+                        onerror="this.src='${member.imgUrl}'"
+                        alt="${member.name} Profile">
+                    <p class="text-2xl font-bold text-white mb-1">${member.name}</p>
+                    <p class="text-lg ${colors.text} mb-3">${member.role}</p>
+                    <h4 class="text-md font-semibold text-gray-300 border-b border-gray-600 w-full mb-3 pb-1">Social Links</h4>
+                    ${generateSocialLinks(member.socials, colors.tailwindColor.split('-')[0])}
+                </div>
+            `;
+            memberListContainer.innerHTML = detailHTML;
+            memberListContainer.className = "p-6 overflow-y-auto grid grid-cols-1"; // Adjust grid for single member
+
+            // 3. Show Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+
+        // --- HANDLER FOR DIVISION GROUP CLICK ---
+        function showGroupMembers(divisionKey) {
+            const division = DIVISION_MEMBERS[divisionKey];
+            if (!division) return;
+            
+            const colors = colorMap[division.colorKey];
+            const modalTitle = document.getElementById('modal-title');
+            const memberListContainer = document.getElementById('member-list-container');
+            const modal = document.getElementById('member-modal');
+
+            // 1. Set Title and Color
+            modalTitle.textContent = `${division.title} Division Members (${division.members.length})`;
+            modalTitle.className = `text-2xl font-bold ${colors.text}`;
+
+            // 2. Generate Member List HTML
+            let membersHTML = '';
+            division.members.forEach(member => {
+                membersHTML += `
+                    <div class="member-card p-4 border-l-4 ${colors.border} flex flex-col items-center text-center">
+                        <img class="w-16 h-16 rounded-full mx-auto mb-2 object-cover border-2 border-white/20" 
+                            src="${member.imgUrl}" 
+                            onerror="this.src='${member.imgUrl}'"
+                            alt="${member.name} Profile">
+                        <p class="text-white font-semibold">${member.name}</p>
+                        <p class="text-xs text-gray-400 mb-2">${member.role}</p>
+                        ${generateSocialLinks(member.socials, colors.tailwindColor.split('-')[0])}
+                    </div>
+                `;
+            });
+            memberListContainer.innerHTML = membersHTML;
+            memberListContainer.className = "p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4"; // Grid for multiple members
+
+            // 3. Show Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        // Function to hide the members modal
+        function hideModal(event) {
+            // Only close if click is on the background or the close button
+            if (!event || event.target.id === 'member-modal' || event.currentTarget.tagName === 'BUTTON') {
+                const modal = document.getElementById('member-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = ''; // Restore background scrolling
+            }
+        }
+
+        // Initialize mobile menu functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close menu when a link is clicked (useful for mobile navigation)
+            const navLinks = mobileMenu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
